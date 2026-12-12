@@ -1,0 +1,24 @@
+name: add-visit-counter
+on:
+  push:
+    paths:
+      - .github/workflows/add-visit-counter.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert counter script
+        run: |
+          if grep -q goatcounter index.html; then echo "already present"; exit 0; fi
+          sed -i 's|</body>|<script data-goatcounter="https://basma-mai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>|' index.html
+          grep -c goatcounter index.html
+          git config user.name "Instinct Agent"
+          git config user.email "agent@instinct.com"
+          git rm -q .github/workflows/add-visit-counter.yml
+          git add index.html
+          git commit -m "Add private visit counter"
+          git push
