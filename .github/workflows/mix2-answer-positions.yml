@@ -1,0 +1,27 @@
+name: mix2-answer-positions
+on:
+  push:
+    paths:
+      - .github/workflows/mix2-answer-positions.yml
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rewrite
+        run: |
+          set -e
+          if git log --oneline | grep -q "Independent random answer positions"; then echo already-done; exit 0; fi
+          echo 'aW1wb3J0IGpzb24sIHJhbmRvbSwgc3lzCgpQQVRIID0gJ2luZGV4Lmh0bWwnCnMgPSBvcGVuKFBBVEgsIGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQppID0gcy5pbmRleCgnd2luZG93Ll9fREFUQSA9ICcpCnN0YXJ0ID0gcy5pbmRleCgnWycsIGkpCmRlcHRoID0gMAplbmQgPSBOb25lCmZvciBqIGluIHJhbmdlKHN0YXJ0LCBsZW4ocykpOgogICAgaWYgc1tqXSA9PSAnWyc6CiAgICAgICAgZGVwdGggKz0gMQogICAgZWxpZiBzW2pdID09ICddJzoKICAgICAgICBkZXB0aCAtPSAxCiAgICAgICAgaWYgZGVwdGggPT0gMDoKICAgICAgICAgICAgZW5kID0gaiArIDEKICAgICAgICAgICAgYnJlYWsKaWYgZW5kIGlzIE5vbmU6CiAgICBzeXMuZXhpdCgnZGF0YSBibG9jayBub3QgZm91bmQnKQpkYXRhID0ganNvbi5sb2FkcyhzW3N0YXJ0OmVuZF0pCgpybmcgPSByYW5kb20uUmFuZG9tKDMxNDE1OSkKdG90YWwgPSAwCmZvciBzdWIgaW4gZGF0YToKICAgIGZvciB1bml0IGluIHN1Yi5nZXQoJ3VuaXRzJywgW10pOgogICAgICAgIHFzID0gdW5pdC5nZXQoJ3F1ZXN0aW9ucycpIG9yIFtdCiAgICAgICAgbiA9IGxlbihxcykKICAgICAgICBpZiBub3QgbjoKICAgICAgICAgICAgY29udGludWUKICAgICAgICBwb29sID0gW3JuZy5yYW5kcmFuZ2UoNCkgZm9yIF8gaW4gcmFuZ2UobildCiAgICAgICAgZm9yIHEsIHQgaW4gemlwKHFzLCBwb29sKToKICAgICAgICAgICAgb3B0cyA9IHFbJ29wdGlvbnMnXQogICAgICAgICAgICBjID0gcVsnY29ycmVjdCddCiAgICAgICAgICAgIGlmIGxlbihvcHRzKSAhPSA0IG9yIG5vdCAoMCA8PSBjIDwgNCk6CiAgICAgICAgICAgICAgICBzeXMuZXhpdCgndW5leHBlY3RlZCBzaGFwZScpCiAgICAgICAgICAgIHJpZ2h0ID0gb3B0c1tjXQogICAgICAgICAgICBvdGhlcnMgPSBbbyBmb3IgaywgbyBpbiBlbnVtZXJhdGUob3B0cykgaWYgayAhPSBjXQogICAgICAgICAgICBybmcuc2h1ZmZsZShvdGhlcnMpCiAgICAgICAgICAgIG5ldyA9IFtOb25lXSAqIDQKICAgICAgICAgICAgbmV3W3RdID0gcmlnaHQKICAgICAgICAgICAgaXQgPSBpdGVyKG90aGVycykKICAgICAgICAgICAgZm9yIGsgaW4gcmFuZ2UoNCk6CiAgICAgICAgICAgICAgICBpZiBuZXdba10gaXMgTm9uZToKICAgICAgICAgICAgICAgICAgICBuZXdba10gPSBuZXh0KGl0KQogICAgICAgICAgICBxWydvcHRpb25zJ10gPSBuZXcKICAgICAgICAgICAgcVsnY29ycmVjdCddID0gdAogICAgICAgICAgICB0b3RhbCArPSAxCgpuZXdfanNvbiA9IGpzb24uZHVtcHMoZGF0YSwgZW5zdXJlX2FzY2lpPUZhbHNlLCBzZXBhcmF0b3JzPSgnLCcsICc6JykpLnJlcGxhY2UoJzwnLCAnXFx1MDAzYycpCm9wZW4oUEFUSCwgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKS53cml0ZShzWzpzdGFydF0gKyBuZXdfanNvbiArIHNbZW5kOl0pCnByaW50KCdxdWVzdGlvbnMgdXBkYXRlZDonLCB0b3RhbCkK' | base64 -d > /tmp/fix3.py
+          python3 /tmp/fix3.py
+          if git diff --quiet -- index.html; then echo no-change; exit 0; fi
+          git config user.name "basma-bot"
+          git config user.email "basma-bot@users.noreply.github.com"
+          git rm -q .github/workflows/mix2-answer-positions.yml
+          git add index.html
+          git commit -m "Independent random answer positions"
+          git push
