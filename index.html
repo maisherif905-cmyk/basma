@@ -273,6 +273,12 @@ ul,ol{margin:0;padding:0}
 .lst ul{margin:0;padding-inline-start:20px;line-height:1.85}
 .lst li{margin-bottom:7px}
 .lst li:last-child{margin-bottom:0}
+
+/* English exam blocks read left to right; Arabic feedback stays RTL */
+.exitem{direction:ltr;text-align:left}
+.exitem .why{direction:rtl;text-align:right}
+.exitem .why .ans{direction:ltr;text-align:right}
+.exitem .lst ul{padding-inline-start:20px}
 </style>
 </head>
 <body>
@@ -514,7 +520,7 @@ function resolveUnit(sid, uid) {
       '<div class="bar" style="margin-bottom:16px"><i style="width:' + Math.round((st.i) / qs.length * 100) + '%"></i></div>' +
       '<p class="qtext">' + esc(q.q) + '</p><div class="opts">' + opts + '</div>' +
       (has ? '<div class="why' + (picked === q.correct ? ' ok' : '') + '"><b>' + (picked === q.correct ? 'إجابة صحيحة' : 'الإجابة الصحيحة') + '</b>' +
-        (picked === q.correct ? '' : '<div class="ans">' + esc(q.options[q.correct]) + '</div>') + esc(q.why) + '</div>' : '') +
+        (picked === q.correct ? '' : '<div class="ans" dir="ltr">' + esc(q.options[q.correct]) + '</div>') + esc(q.why) + '</div>' : '') +
       '<div class="actions">' +
       '<button class="btn ghost" ' + (st.i === 0 ? 'disabled style="opacity:.45"' : '') + ' onclick="window.__B.prev()">السؤال السابق</button>' +
       '<button class="btn primary" ' + (has ? '' : 'disabled style="opacity:.45"') + ' onclick="window.__B.next()">' + (st.i === qs.length - 1 ? 'عرض النتيجة' : 'السؤال التالي') + '</button>' +
@@ -535,7 +541,7 @@ function resolveUnit(sid, uid) {
     var tfHTML = e.tf.map(function (t, i) {
       var p = st.tf[i], has = p !== undefined, okv = t.a ? 1 : 0;
       function cls(v) { if (!has) return 'tfbtn'; if (v === okv) return 'tfbtn ok'; if (v === p) return 'tfbtn bad'; return 'tfbtn dim'; }
-      return '<div class="exitem"><div class="qq"><span class="num">' + (i + 1) + '</span><span>' + inline(t.q) + '</span></div>' +
+      return '<div class="exitem" dir="ltr"><div class="qq"><span class="num">' + (i + 1) + '</span><span>' + inline(t.q) + '</span></div>' +
         '<div class="tfrow"><button class="' + cls(1) + '"' + (has ? ' disabled' : '') + ' onclick="window.__B.tf(' + i + ',1)">True</button>' +
         '<button class="' + cls(0) + '"' + (has ? ' disabled' : '') + ' onclick="window.__B.tf(' + i + ',0)">False</button></div>' +
         (has ? '<div class="why' + (p === okv ? ' ok' : '') + '"><b>' + (p === okv ? 'إجابة صحيحة' : 'الإجابة الصحيحة: ' + (t.a ? 'True' : 'False')) + '</b>' + esc(t.why) + '</div>' : '') + '</div>';
@@ -548,13 +554,13 @@ function resolveUnit(sid, uid) {
         var mk = has ? (oi === q.correct ? svg(I.check, 15) : (oi === p ? '✕' : '')) : '';
         return '<button class="' + c + '"' + (has ? ' disabled' : '') + ' onclick="window.__B.emcq(' + i + ',' + oi + ')"><span class="dot">' + mk + '</span><span>' + esc(o) + '</span></button>';
       }).join('');
-      return '<div class="exitem"><div class="qq"><span class="num">' + (i + 1) + '</span><span>' + esc(q.q) + '</span></div><div class="opts">' + opts + '</div>' +
-        (has ? '<div class="why' + (p === q.correct ? ' ok' : '') + '"><b>' + (p === q.correct ? 'إجابة صحيحة' : 'الإجابة الصحيحة') + '</b>' + (p === q.correct ? '' : '<div class="ans">' + esc(q.options[q.correct]) + '</div>') + esc(q.why) + '</div>' : '') + '</div>';
+      return '<div class="exitem" dir="ltr"><div class="qq"><span class="num">' + (i + 1) + '</span><span>' + esc(q.q) + '</span></div><div class="opts">' + opts + '</div>' +
+        (has ? '<div class="why' + (p === q.correct ? ' ok' : '') + '"><b>' + (p === q.correct ? 'إجابة صحيحة' : 'الإجابة الصحيحة') + '</b>' + (p === q.correct ? '' : '<div class="ans" dir="ltr">' + esc(q.options[q.correct]) + '</div>') + esc(q.why) + '</div>' : '') + '</div>';
     }).join('');
 
     var listHTML = e.lists.map(function (l, i) {
       var shown = st.lists[i];
-      return '<div class="exitem"><div class="qq"><span class="num">' + (i + 1) + '</span><span>' + inline(l.q) + '</span></div>' +
+      return '<div class="exitem" dir="ltr"><div class="qq"><span class="num">' + (i + 1) + '</span><span>' + inline(l.q) + '</span></div>' +
         (shown ? '<div class="lst"><ul>' + l.points.map(function (p) { return '<li>' + inline(p) + '</li>'; }).join('') + '</ul></div>'
                : '<button class="btn ghost" onclick="window.__B.reveal(' + i + ')">اعرض الإجابة</button>') + '</div>';
     }).join('');
