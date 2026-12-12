@@ -276,7 +276,8 @@ ul,ol{margin:0;padding:0}
 
 /* English exam blocks read left to right; Arabic feedback stays RTL */
 .exitem{direction:ltr;text-align:left}
-.exitem .why{direction:rtl;text-align:right}
+.exitem .why{text-align:right}
+.exitem .why span[dir="auto"]{display:block}
 .exitem .why .ans{direction:ltr;text-align:right}
 .exitem .lst ul{padding-inline-start:20px}
 </style>
@@ -544,7 +545,7 @@ function resolveUnit(sid, uid) {
       return '<div class="exitem" dir="ltr"><div class="qq"><span class="num">' + (i + 1) + '</span><span>' + inline(t.q) + '</span></div>' +
         '<div class="tfrow"><button class="' + cls(1) + '"' + (has ? ' disabled' : '') + ' onclick="window.__B.tf(' + i + ',1)">True</button>' +
         '<button class="' + cls(0) + '"' + (has ? ' disabled' : '') + ' onclick="window.__B.tf(' + i + ',0)">False</button></div>' +
-        (has ? '<div class="why' + (p === okv ? ' ok' : '') + '"><b>' + (p === okv ? 'إجابة صحيحة' : 'الإجابة الصحيحة: ' + (t.a ? 'True' : 'False')) + '</b>' + esc(t.why) + '</div>' : '') + '</div>';
+        (has ? '<div class="why' + (p === okv ? ' ok' : '') + '"><b>' + (p === okv ? 'إجابة صحيحة' : 'الإجابة الصحيحة: ' + (t.a ? 'True' : 'False')) + '</b><span dir="auto">' + esc(t.why) + '</span></div>' : '') + '</div>';
     }).join('');
 
     var mcqHTML = mcq.map(function (q, i) {
@@ -555,7 +556,7 @@ function resolveUnit(sid, uid) {
         return '<button class="' + c + '"' + (has ? ' disabled' : '') + ' onclick="window.__B.emcq(' + i + ',' + oi + ')"><span class="dot">' + mk + '</span><span>' + esc(o) + '</span></button>';
       }).join('');
       return '<div class="exitem" dir="ltr"><div class="qq"><span class="num">' + (i + 1) + '</span><span>' + esc(q.q) + '</span></div><div class="opts">' + opts + '</div>' +
-        (has ? '<div class="why' + (p === q.correct ? ' ok' : '') + '"><b>' + (p === q.correct ? 'إجابة صحيحة' : 'الإجابة الصحيحة') + '</b>' + (p === q.correct ? '' : '<div class="ans" dir="ltr">' + esc(q.options[q.correct]) + '</div>') + esc(q.why) + '</div>' : '') + '</div>';
+        (has ? '<div class="why' + (p === q.correct ? ' ok' : '') + '"><b>' + (p === q.correct ? 'إجابة صحيحة' : 'الإجابة الصحيحة') + '</b>' + (p === q.correct ? '' : '<div class="ans" dir="ltr">' + esc(q.options[q.correct]) + '</div>') + '<span dir="auto">' + esc(q.why) + '</span></div>' : '') + '</div>';
     }).join('');
 
     var listHTML = e.lists.map(function (l, i) {
